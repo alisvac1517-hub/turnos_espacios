@@ -45,11 +45,14 @@ Pruebas: RUN_DATABASE_TESTS=1, PostgreSQL aislado en localhost:5434, npm test
 ℹ duration_ms 1535.6297
 
 PASO 4 - Publicación y Pull Request
-Comando: git remote -v
-Sin remoto configurado; no es posible publicar ni crear el Pull Request.
+El repositorio remoto estaba vacío. Se configuró `origin` y se publicaron `main`, `feature/CH-001-validar-solapamientos` y el tag inicial `v1.0.0`.
+Comando: git ls-remote --heads origin
+afe4fe98db31dc768c5cea698f53cf7cd5144249	refs/heads/feature/CH-001-validar-solapamientos
+2679d5a313ab6606ee89e326dbca92267815d50b	refs/heads/main
+Comando: git ls-remote --tags origin refs/tags/v1.0.0
+6a6e6d3f78836658e0cbace88bcfe4ea8610caf8	refs/tags/v1.0.0
+No se pudo crear el Pull Request desde esta sesión: GitHub solicita iniciar sesión en el navegador y `gh` no está instalado. La búsqueda confirmó que aún no existe un PR para la rama.
+Enlace para crearlo tras iniciar sesión: https://github.com/alisvac1517-hub/turnos_espacios/compare/main...feature/CH-001-validar-solapamientos?expand=1
 
 PASO 5 - Integración y liberación
-No ejecutado: falta Pull Request revisado y aprobación requerida por CH-001. No se creó merge ni etiqueta v1.1.0.
-Estado final antes de adjuntar esta evidencia:
-## feature/CH-001-validar-solapamientos
-?? evidencias/
+No ejecutar hasta que exista un Pull Request revisado y se obtenga la aprobación requerida por CH-001. No se creó merge ni etiqueta v1.1.0.
