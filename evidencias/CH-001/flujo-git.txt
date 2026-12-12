@@ -1,0 +1,55 @@
+﻿Evidencia local CH-001 - resultados obtenidos en el repositorio actual
+
+PASO 1 - Línea base registrada
+Comandos: git show refs/tags/v1.0.0; git show refs/heads/main
+tag v1.0.0
+Tagger: Alison Vaca <alisvac1517@gmail.com>
+
+Linea base LB-1.0
+tag: 2679d5a313ab6606ee89e326dbca92267815d50b chore: establecer linea base del sistema
+main: 2679d5a313ab6606ee89e326dbca92267815d50b chore: establecer linea base del sistema
+
+PASO 2 - Rama de cambio
+Comandos: git branch --show-current; git branch -vv
+feature/CH-001-validar-solapamientos
+* feature/CH-001-validar-solapamientos c78bf32 test(CH-001): agregar pruebas de disponibilidad
+  main                                 2679d5a chore: establecer linea base del sistema
+
+PASO 3 - Commits del cambio
+Comando: git log -4 --oneline --decorate
+c78bf32 (HEAD -> feature/CH-001-validar-solapamientos) test(CH-001): agregar pruebas de disponibilidad
+5309cc1 feat(CH-001): validar horarios superpuestos
+c1b646f docs(CH-001): actualizar requisitos y diseno
+2679d5a (tag: v1.0.0, main) chore: establecer linea base del sistema
+
+Pruebas: RUN_DATABASE_TESTS=1, PostgreSQL aislado en localhost:5434, npm test
+
+> turnos-espacios@1.0.0 test
+> node --test
+
+✔ La línea base declara el escenario de reserva sin control de solapamiento (4.1933ms)
+▶ POST /api/reservas - CH-001
+  ✔ rechaza intervalos que se superponen en la misma sala y fecha (344.5657ms)
+  ✔ permite reservas consecutivas (46.1991ms)
+  ✔ permite el mismo horario en salas diferentes (46.1976ms)
+  ✔ ignora reservas canceladas al comprobar disponibilidad (62.7088ms)
+  ✔ serializa solicitudes concurrentes para evitar confirmar ambas (50.0608ms)
+✔ POST /api/reservas - CH-001 (686.5898ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1535.6297
+
+PASO 4 - Publicación y Pull Request
+Comando: git remote -v
+Sin remoto configurado; no es posible publicar ni crear el Pull Request.
+
+PASO 5 - Integración y liberación
+No ejecutado: falta Pull Request revisado y aprobación requerida por CH-001. No se creó merge ni etiqueta v1.1.0.
+Estado final antes de adjuntar esta evidencia:
+## feature/CH-001-validar-solapamientos
+?? evidencias/
