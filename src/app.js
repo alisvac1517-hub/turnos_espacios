@@ -48,13 +48,11 @@ app.get('/api/reservas', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-/*
- * LINEA BASE v1.0.0:
- * El alta valida los datos y que la hora inicial sea menor que la final,
- * pero todavía NO comprueba si existe otra reserva que se cruce en horario.
- * Esa limitación permite plantear la solicitud de cambio CH-001.
- */
 app.post('/api/reservas', async (req, res, next) => {
+  let client;
+  let transactionStarted = false;
+  let releaseError;
+
   try {
     const { sala_id, solicitante, fecha, hora_inicio, hora_fin, motivo } = req.body;
 
@@ -68,22 +66,59 @@ app.post('/api/reservas', async (req, res, next) => {
       return res.status(400).json({ error: 'La hora de inicio debe ser anterior a la hora de fin.' });
     }
 
-    const sala = await db.query(
-      'SELECT id FROM salas WHERE id = $1 AND activa = TRUE',
+    client = await db.pool.connect();
+    await client.query('BEGIN');
+    transactionStarted = true;
+
+    const sala = await client.query(
+      'SELECT id FROM salas WHERE id = $1 AND activa = TRUE FOR UPDATE',
       [sala_id]
     );
     if (sala.rowCount === 0) {
+      await client.query('ROLLBACK');
+      transactionStarted = false;
       return res.status(404).json({ error: 'La sala no existe o está inactiva.' });
     }
 
-    const result = await db.query(
+    const conflicto = await client.query(
+      `SELECT id FROM reservas
+       WHERE sala_id = $1
+         AND fecha = $2::date
+         AND estado = 'CONFIRMADA'
+         AND hora_inicio < $4::time
+         AND hora_fin > $3::time
+       LIMIT 1`,
+      [sala_id, fecha, hora_inicio, hora_fin]
+    );
+    if (conflicto.rowCount > 0) {
+      await client.query('ROLLBACK');
+      transactionStarted = false;
+      return res.status(409).json({ error: 'La sala ya tiene una reserva confirmada en ese horario.' });
+    }
+
+    const result = await client.query(
       `INSERT INTO reservas (sala_id, solicitante, fecha, hora_inicio, hora_fin, motivo)
        VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING id, sala_id, solicitante, fecha, hora_inicio, hora_fin, motivo, estado`,
       [sala_id, solicitante, fecha, hora_inicio, hora_fin, motivo || null]
     );
+    await client.query('COMMIT');
+    transactionStarted = false;
     res.status(201).json(result.rows[0]);
-  } catch (error) { next(error); }
+  } catch (error) {
+    if (transactionStarted) {
+      try {
+        await client.query('ROLLBACK');
+      } catch (rollbackError) {
+        releaseError = rollbackError;
+        next(new AggregateError([error, rollbackError], 'La transacción de reserva y su reversión fallaron.'));
+        return;
+      }
+    }
+    next(error);
+  } finally {
+    if (client) client.release(releaseError);
+  }
 });
 
 app.get('/api/reservas/:id', async (req, res, next) => {

@@ -68,7 +68,7 @@ La solicitud y sus artefactos están en:
 - `docs/matriz-impacto.md`
 - `docs/control-versiones.md`
 
-La tarea consiste en analizar CH-001 y luego implementar la mejora en una rama separada, documentando commits, revisión, pruebas y decisión de integración.
+La rama `feature/CH-001-validar-solapamientos` contiene la implementación transaccional de CH-001 y las pruebas de disponibilidad. La integración y liberación siguen pendientes de revisión y aprobación formal.
 
 ## 5. Inicializar Git y fijar la línea base
 Si el ZIP no contiene historial Git, ejecuta:
@@ -90,7 +90,15 @@ git switch -c feature/CH-001-validar-solapamientos
 No modifiques `main` directamente.
 
 ## 6. Pruebas
-La carpeta `test/` contiene una prueba documental mínima de la línea base. Para pruebas automatizadas con Node local, instala dependencias con `npm install` y ejecuta `npm test`. Para la validación real de CH-001, agrega pruebas de integración contra PostgreSQL que cubran todos los criterios de aceptación.
+Instala dependencias con `npm install` y ejecuta `npm test` para las pruebas locales. Para probar CH-001 con PostgreSQL, inicia la base de datos con `docker compose up -d db` y ejecuta en PowerShell:
+
+```powershell
+$env:RUN_DATABASE_TESTS = "1"
+npm test
+Remove-Item Env:RUN_DATABASE_TESTS
+```
+
+Las pruebas de integración cubren solapamiento, intervalos consecutivos, salas distintas, reservas canceladas y solicitudes concurrentes.
 
 ## 7. Nota académica
 Los identificadores de requisitos, diseños, casos de prueba y commits sugeridos son ejemplos. Los hashes, resultados, Pull Requests y capturas deben generarse realmente durante el trabajo.

@@ -4,7 +4,7 @@
 **Versión base:** v1.0.0 (LB-1.0)  
 **Tipo:** Evolutivo / mejora de integridad  
 **Prioridad propuesta:** Alta  
-**Estado propuesto:** Pendiente de decisión del CCB
+**Estado:** Implementación y pruebas locales realizadas; pendiente de revisión y decisión del CCB
 
 ## 1. Descripción
 Incorporar una validación que impida confirmar dos reservas activas de la misma sala cuando correspondan a la misma fecha y sus intervalos horarios se superpongan.
@@ -40,5 +40,9 @@ Impacto alto en lógica de negocio y pruebas; medio en diseño y base de datos. 
 ## 7. Decisión técnica
 Propuesta: aprobar con condiciones. No integrar a main ni etiquetar una nueva versión hasta que se cumplan todos los criterios de aceptación, las pruebas de regresión y la revisión del código.
 
+La implementación serializa las reservas de una misma sala bloqueando su fila (`SELECT ... FOR UPDATE`) dentro de una transacción. Después busca reservas confirmadas del mismo día con la condición de intersección de intervalos semiabiertos; los límites consecutivos no se consideran solapados. La transacción se confirma únicamente después de insertar la reserva.
+
 ## 8. Evidencias requeridas para el cierre
 Ticket aprobado, rama feature/CH-001-validar-solapamientos, commits vinculados, Pull Request revisado, resultados de pruebas, merge y etiqueta v1.1.0.
+
+La rama y la línea base están registradas localmente. La publicación y la creación del Pull Request quedan pendientes de configurar un remoto; la integración y la etiqueta v1.1.0 quedan pendientes de revisión y aprobación.

@@ -9,12 +9,12 @@
 - Rama: feature/CH-001-validar-solapamientos
 - Ticket: CH-001
 - Commits sugeridos:
-  1. docs(CH-001): documentar regla de no solapamiento
-  2. feat(CH-001): validar conflictos de horario
-  3. test(CH-001): cubrir disponibilidad y concurrencia
+  1. docs(CH-001): actualizar requisitos y diseno
+  2. feat(CH-001): validar horarios superpuestos
+  3. test(CH-001): agregar pruebas de disponibilidad
 
 ## Integración
-Crear Pull Request hacia main. Revisar diferencias, ejecutar pruebas, resolver observaciones y obtener aprobación del responsable técnico y QA. El merge no sustituye la aprobación formal del CCB.
+Publicar la rama y crear un Pull Request hacia main. Revisar diferencias, ejecutar pruebas, resolver observaciones y obtener aprobación del responsable técnico y QA. El merge no sustituye la aprobación formal del CCB.
 
 ## Liberación
 Solo después de superar los criterios de aceptación:
@@ -23,4 +23,6 @@ Solo después de superar los criterios de aceptación:
 - Conservar v1.0.0 para reversión.
 - Adjuntar resultados de pruebas y referencia del Pull Request.
 
-Los hashes de commit y las capturas deben obtenerse del repositorio real; no deben inventarse en el informe.
+Los hashes de commit y las evidencias deben obtenerse del repositorio real; no deben inventarse en el informe.
+
+No integrar ni liberar mientras falten la revisión y las aprobaciones requeridas.
